@@ -10,10 +10,10 @@ The exporter reads local project inputs and creates the aggregate files used by 
 
 ## Run locally with approved data
 
-Use Python 3.12:
+For the full local project, use Python 3.12:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-data.txt
 python scripts/export_streamlit_data.py
 python -m streamlit run app.py
 ```
@@ -24,6 +24,6 @@ The Streamlit app runs at `http://localhost:8501`. Without the private aggregate
 
 ## Deployment
 
-The public GitHub repository can be deployed as a source-only preview on Streamlit Community Cloud using branch `main` and `app.py`. It intentionally contains no data and will not show business results.
+The public GitHub repository can be deployed as a source-only preview on Streamlit Community Cloud using branch `main` and `app.py`. It intentionally contains no data and will not show business results. The root `requirements.txt` contains only the app runtime dependencies.
 
 For a working dashboard, use an approved private repository and a hosting environment with restricted viewer access. Include the generated aggregate bundle only after reviewing its contents and confirming authorization. Never publish raw order/customer records, credentials, or generated business metrics in this public repository.
