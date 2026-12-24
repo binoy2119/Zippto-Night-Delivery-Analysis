@@ -1,0 +1,6 @@
+data/
+output/*
+!output/answers.md
+.venv/
+__pycache__/
+*.duckdb*

@@ -6,7 +6,7 @@ Source code for a Streamlit dashboard that explores delivery outcomes, unit econ
 
 The repository includes the generated dashboard bundle in `streamlit_data/`, so the public Streamlit app can display its results. It contains aggregates only, not raw orders or direct customer/order identifiers. Store-day cells with fewer than five distinct customers are suppressed; see `streamlit_data/manifest.json` for the export details.
 
-This is not a formal differential-privacy guarantee. Dashboard metrics and store-level aggregates in this public repository are visible to anyone. Do not publish the bundle unless you are authorized to disclose those results. Never publish raw order/customer records or credentials.
+The `analysis/` directory contains the analysis scripts, SQL, and aggregate answer output; its raw source inputs are excluded. This is not a formal differential-privacy guarantee. Dashboard metrics, store-level aggregates, and analysis results in this public repository are visible to anyone. Do not publish them unless you are authorized to disclose those results. Never publish raw order/customer records or credentials.
 
 ## Run locally with approved data
 
