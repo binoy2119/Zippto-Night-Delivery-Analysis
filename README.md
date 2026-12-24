@@ -20,8 +20,10 @@ python -m streamlit run app.py
 
 The exporter requires the local order ledger, customer and experiment-assignment inputs, cost configuration, and published experiment readouts. Keep those inputs and the generated `streamlit_data/` bundle private.
 
-The Streamlit app runs at `http://localhost:8501`. If the private aggregate bundle is unavailable, the app reports which files are missing.
+The Streamlit app runs at `http://localhost:8501`. Without the private aggregate bundle, it shows a source-only preview and no KPIs, charts, or experiment results.
 
 ## Deployment
 
-For a working deployment, use an approved private repository and a hosting environment with restricted viewer access. Include the generated aggregate bundle only after reviewing its contents and confirming authorization. Never publish raw order/customer records, credentials, or generated business metrics in this public repository.
+The public GitHub repository can be deployed as a source-only preview on Streamlit Community Cloud using branch `main` and `app.py`. It intentionally contains no data and will not show business results.
+
+For a working dashboard, use an approved private repository and a hosting environment with restricted viewer access. Include the generated aggregate bundle only after reviewing its contents and confirming authorization. Never publish raw order/customer records, credentials, or generated business metrics in this public repository.

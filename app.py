@@ -181,10 +181,15 @@ def _required_files():
 
 missing_files = [path.relative_to(ROOT) for path in _required_files() if not path.is_file()]
 if missing_files:
-    st.error(
-        "The aggregate dashboard bundle is missing. Generate it locally with "
-        "`python scripts/export_streamlit_data.py`, include `streamlit_data/`, then reload: "
-        + ", ".join(str(path) for path in missing_files)
+    st.markdown('<div class="section-kicker">Source-only preview</div>', unsafe_allow_html=True)
+    st.title("Night delivery, in focus.")
+    st.info(
+        "The dashboard is live, but its data is not connected. No KPIs, charts, "
+        "or experiment results are being shown."
+    )
+    st.caption(
+        "This public deployment intentionally contains no business data. "
+        "Connect an approved private aggregate bundle to enable the dashboard."
     )
     st.stop()
 
