@@ -38,8 +38,7 @@ def main():
     source_path = ROOT / "output" / "dashboard.parquet"
     customer_path = ROOT / "data" / "customers.csv"
     assignment_path = ROOT / "data" / "experiment_assignment.csv"
-    cost_path = ROOT / "data" / "cost_sheet.json"
-    for path in [source_path, customer_path, assignment_path, cost_path]:
+    for path in [source_path, customer_path, assignment_path]:
         if not path.is_file():
             raise FileNotFoundError(f"Required local source file is missing: {path.relative_to(ROOT)}")
 
@@ -48,9 +47,6 @@ def main():
         orders[column] = pd.to_numeric(orders[column], errors="coerce")
     orders["dt"] = pd.to_datetime(orders["dt"]).dt.strftime("%Y-%m-%d")
     orders["hour_band"] = orders["hr"].map(hour_band_for)
-    with cost_path.open(encoding="utf-8") as source:
-        gross_margin = float(json.load(source)["gross_margin_on_goods"])
-    orders["tower_cm"] = orders["cm"] + orders["refunded"].fillna(0) * gross_margin
 
     dimensions = ["city", "wk", "hour_band", "experiment_group"]
     grouped = orders.groupby(dimensions, dropna=False, as_index=False).agg(
@@ -60,7 +56,6 @@ def main():
         refunded=("refunded", "sum"),
         cm_sum=("cm", "sum"),
         on_time_orders=("on_time", "sum"),
-        tower_cm_sum=("tower_cm", "sum"),
         customers=("customer_id", "nunique"),
     )
     if grouped["customers"].min() < MIN_CUSTOMERS_PER_CELL:

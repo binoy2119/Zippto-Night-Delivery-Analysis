@@ -74,6 +74,12 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
+Run the city-margin regression test with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 Open [localhost:8501](http://localhost:8501). On Windows, create the environment with `py -3.12 -m venv .venv` and activate it in PowerShell with `.venv\Scripts\Activate.ps1`.
 
 ## Repository guide

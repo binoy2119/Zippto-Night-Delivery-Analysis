@@ -209,7 +209,6 @@ def load_data():
         "refunded",
         "cm_sum",
         "on_time_orders",
-        "tower_cm_sum",
     ]:
         order_metrics[column] = pd.to_numeric(order_metrics[column], errors="coerce")
     order_metrics["wk"] = order_metrics["wk"].astype(int)
@@ -361,7 +360,7 @@ for city_name in CITIES:
             "city": city_name,
             "orders": int(night_orders),
             "margin": (
-                city_night["tower_cm_sum"].sum() / night_orders
+                city_night["cm_sum"].sum() / night_orders
                 if night_orders
                 else None
             ),
