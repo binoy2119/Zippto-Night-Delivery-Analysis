@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "contains_direct_customer_or_order_identifiers": false,
+  "small_cell_policy": "Filter summaries and store-day cells with fewer than 5 distinct customers are omitted. The exporter fails if an order-metric cell falls below this threshold.",
+  "suppressed_filter_summaries": 0,
+  "suppressed_store_day_cells": 1299,
+  "privacy_note": "This is an identifier-free aggregate export, not a formal differential-privacy guarantee.",
+  "files": [
+    "assignment_populations.csv",
+    "experiment_effects.csv",
+    "experiment_lift.csv",
+    "experiment_weekly.csv",
+    "filter_summary.csv",
+    "order_metrics.csv",
+    "store_daily.csv"
+  ]
+}
