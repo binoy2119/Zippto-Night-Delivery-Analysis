@@ -1,0 +1,17 @@
+.venv/
+.venv-1/
+__pycache__/
+.DS_Store
+*.duckdb
+*.duckdb.wal
+.streamlit/secrets.toml
+data/
+output/
+streamlit_data/
+test_app.py
+Zippto_CFO_Memo.pdf
+Zippto_Report.pdf
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+web/public/data/
